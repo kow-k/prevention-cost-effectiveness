@@ -13,9 +13,10 @@ prevention-cost-effectiveness/
 ├── README.md
 ├── docs/
 │   ├── model.md              モデルの定義・数値例・頑健版・責任配分・バックプロパゲーションとの対応
+│   ├── formulation.md        数理的定式化：全計算の数式、命題と証明、コードとの対応
 │   └── fukushima-case.md     福島第一原発ケース：事実、パラメータ、結果、解釈、出典
 ├── src/prevention_ce/
-│   ├── model.py              Ω, 無作為の後悔, 頑健版, 責任度, シャープレイ値
+│   ├── model.py              Ω, 無作為の後悔, 閉じた式による分解, 頑健版, 責任度, シャープレイ値
 │   └── sampling.py           設定ファイルの分布指定（一様・対数一様・積）
 ├── cases/
 │   └── fukushima_2008.json   ケース設定（全パラメータを範囲で指定）
@@ -54,7 +55,9 @@ pytest -q                                              # テスト
 - p に点推定がなくても、範囲 [p_lo, p_hi] で最悪ケースを評価できる（頑健版）
 - 責任配分：直列型の組織では各人 1/n、並列型では各人 1（Chockler–Halpern）
 
-詳細は [docs/model.md](docs/model.md)。
+- 閉じた式：`Ω = Ω_prior + (EVPI − c)⁺`。省略の損失は「決定を誤った損失」と「調べなかった損失」に分解される
+
+詳細は [docs/model.md](docs/model.md)、数式と証明は [docs/formulation.md](docs/formulation.md)。
 
 ## 福島第一原発ケースの主な結果
 

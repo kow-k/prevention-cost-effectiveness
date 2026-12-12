@@ -75,6 +75,28 @@ def evaluate(B, e, L, p, q1, q0, c=0.0, allow_info=True) -> PolicyResult:
                         R_none=R_none, inaction_regret=R_none - best)
 
 
+def decompose(B, e, L, p, q1, q0, c=0.0, allow_info=True):
+    """Closed-form decomposition (docs/formulation.md, Proposition 2).
+
+    With x^+ = max(x, 0) and qbar = p*q1 + (1-p)*q0:
+        Omega_prior = (qbar*e*L - B)^+ * 1[q0*e*L <= B] + (B - qbar*e*L)^+ * 1[q0*e*L > B]
+        EVPI        = p*(q1*e*L - B)^+ + (1-p)*(q0*e*L - B)^+ - (qbar*e*L - B)^+
+        Omega       = Omega_prior + (EVPI - c)^+            (allow_info=True)
+        Inaction    = (qbar*e*L - B)^+ + (EVPI - c)^+
+    Returns a dict of numpy arrays; must agree with evaluate().
+    """
+    B, e, L, p, q1, q0 = map(np.asarray, (B, e, L, p, q1, q0))
+    pos = lambda x: np.maximum(x, 0.0)  # noqa: E731
+    qbar = p * q1 + (1 - p) * q0
+    g = qbar * e * L - B
+    d0 = q0 * e * L > B
+    omega_prior = np.where(d0, pos(-g), pos(g))
+    evpi = p * pos(q1 * e * L - B) + (1 - p) * pos(q0 * e * L - B) - pos(g)
+    niv = pos(evpi - c) if allow_info else np.zeros_like(evpi)
+    return dict(qbar=qbar, omega_prior=omega_prior, evpi=evpi,
+                omega=omega_prior + niv, inaction_regret=pos(g) + niv)
+
+
 def robust_omega(B, e, L, q1, q0, p_lo, p_hi, c=0.0, allow_info=True, n_grid=101,
                  with_inaction=False):
     """Max-min view when p has no point estimate: Omega over a grid of p in [p_lo, p_hi].

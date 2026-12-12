@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from prevention_ce import (evaluate, robust_omega, omission_responsibility,  # noqa: E402
+from prevention_ce import (evaluate, decompose, robust_omega, omission_responsibility,  # noqa: E402
                            shapley, sample, bounds)
 
 TOY = dict(B=20, e=1.0, L=100, q1=0.4, q0=0.1, c=2)
@@ -54,3 +54,40 @@ def test_sampling_product_bounds():
     lo, hi = bounds(spec)
     assert lo == pytest.approx(0.05) and hi == pytest.approx(0.10)
     assert x.min() >= lo and x.max() <= hi
+
+
+@pytest.mark.parametrize("allow_info", [True, False])
+def test_closed_form_matches_evaluate(allow_info):
+    rng = np.random.default_rng(2)
+    n = 50_000
+    args = (rng.uniform(0, 50, n), rng.uniform(0, 1, n), rng.uniform(1, 200, n),
+            rng.uniform(0, 1, n), rng.uniform(0, 1, n), rng.uniform(0, 1, n), rng.uniform(0, 5, n))
+    r = evaluate(*args, allow_info=allow_info)
+    d = decompose(*args, allow_info=allow_info)
+    np.testing.assert_allclose(r.omega, d["omega"], atol=1e-9)
+    np.testing.assert_allclose(r.omega_prior, d["omega_prior"], atol=1e-9)
+    np.testing.assert_allclose(r.inaction_regret, d["inaction_regret"], atol=1e-9)
+    assert (d["evpi"] >= -1e-12).all()                    # value of information is non-negative
+
+
+def test_toy_decomposition():
+    d = decompose(p=0.3, **TOY)
+    assert float(d["omega_prior"]) == pytest.approx(0.0)
+    assert float(d["evpi"]) == pytest.approx(6.0)
+    assert float(d["omega"]) == pytest.approx(4.0)
+
+
+def test_robust_max_at_candidates():
+    """Omega(p) is piecewise linear, so its max over [p_lo, p_hi] lies at an endpoint or a kink."""
+    B, e, L, q1, q0, c = 20, 1.0, 100, 0.4, 0.1, 2
+    grid, om = robust_omega(B, e, L, q1, q0, 0.0, 1.0, c, n_grid=100_001)
+    cands = [0.0, 1.0]
+    for target in (B / (e * L),):                         # qbar*e*L = B
+        if q1 != q0:
+            cands.append((target - q0) / (q1 - q0))
+    # kinks where EVPI = c: solve on fine grid by sign change
+    ev = decompose(B, e, L, grid, q1, q0, c)["evpi"] - c
+    cands += list(grid[np.where(np.diff(np.sign(ev)) != 0)[0]])
+    cands = [x for x in cands if 0 <= x <= 1]
+    best = max(float(decompose(B, e, L, x, q1, q0, c)["omega"]) for x in cands)
+    assert best == pytest.approx(om.max(), abs=1e-3)
