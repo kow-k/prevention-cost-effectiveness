@@ -123,6 +123,12 @@ pytest -q                                                                # テ�
 
 Python 3.9+、numpy。図の出力に matplotlib、テストに pytest。scipy があれば BPT 分布の検証テストも実行される（なければスキップ）。
 
+## 開発の経緯
+
+このプロジェクトは、2026年12月12日に始まった。黒田航が案を出し、それを Claude Opus 5.5 が実装し、黒田がさらに改良案を提案し、それが追加実装される循環を何度か繰り返し、対話形式で実現された。
+
+> This project began on 12 December 2026. Kow Kuroda proposed the ideas, Claude Opus 5.5 implemented them, Kuroda proposed further improvements, and these were implemented in turn; the work was carried out as a dialogue through several such cycles.
+
 ## ライセンス
 
 MIT（[LICENSE](LICENSE)）
