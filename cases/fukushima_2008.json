@@ -1,0 +1,39 @@
+{
+  "name": "Fukushima Daiichi, decision point 2008",
+  "units": "trillion JPY",
+  "horizon_years": 30,
+  "notes": "All ranges are explicit assumptions; see docs/fukushima-case.md for sources and rationale.",
+  "uncertain_factor": "X = the 2002 long-term evaluation (tsunami earthquake possible off Fukushima) is valid",
+  "params": {
+    "p":  {"dist": "uniform", "lo": 0.2, "hi": 0.8},
+    "q1": {"dist": "product", "factors": [{"const": 0.20}, {"dist": "uniform", "lo": 0.25, "hi": 0.5}]},
+    "q0": {"dist": "loguniform", "lo": 0.001, "hi": 0.01},
+    "L":  {"dist": "uniform", "lo": 22, "hi": 81}
+  },
+  "investigation": {"enabled": true, "cost": 0.0},
+  "measures": {
+    "seawall_2008_estimate": {
+      "label": "Seawall per 2008 estimate",
+      "B": {"dist": "uniform", "lo": 0.05, "hi": 0.30},
+      "e": {"dist": "uniform", "lo": 0.10, "hi": 0.60}
+    },
+    "power_and_watertight": {
+      "label": "Power protection + watertightness",
+      "B": {"dist": "uniform", "lo": 0.01, "hi": 0.10},
+      "e": {"dist": "uniform", "lo": 0.50, "hi": 0.90}
+    },
+    "both": {
+      "label": "Both",
+      "B": {"dist": "uniform", "lo": 0.06, "hi": 0.40},
+      "e": {"dist": "uniform", "lo": 0.55, "hi": 0.95}
+    }
+  },
+  "central": {
+    "q1": 0.075, "q0": 0.003, "L": 40,
+    "measures": {
+      "seawall_2008_estimate": {"B": 0.15, "e": 0.35},
+      "power_and_watertight":  {"B": 0.05, "e": 0.70},
+      "both":                  {"B": 0.20, "e": 0.75}
+    }
+  }
+}
