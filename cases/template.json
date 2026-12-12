@@ -2,37 +2,122 @@
   "name": "TEMPLATE: replace with case name and decision point",
   "units": "unit of money, e.g. trillion JPY",
   "horizon_years": 30,
-  "notes": "Copy this file, replace every value, and fill in each 'source'. See docs/parameter-guide.md. The placeholder values are illustrative only.",
+  "notes": "Copy this file, replace every value, and fill in each 'source'. See docs/parameter-guide.md. 'params', 'measures' and 'investigation' are used by run_case.py (static model); 'central' by both scripts; 'dynamic' by run_dynamic.py. The placeholder values are illustrative only.",
   "uncertain_factor": "X = <a contested, true-or-false claim available at the decision point>",
   "params": {
-    "p":  {"dist": "uniform", "lo": 0.1, "hi": 0.5,
-           "source": "Credibility of X at the decision point (guide section 6)"},
-    "q1": {"dist": "uniform", "lo": 0.3, "hi": 0.5,
-           "source": "P(hazard hits the site within horizon | X) (guide section 3)"},
-    "q0": {"dist": "loguniform", "lo": 0.05, "hi": 0.15,
-           "source": "P(hazard hits the site within horizon | not X) (guide section 3)"},
-    "L":  {"dist": "uniform", "lo": 80, "hi": 120,
-           "source": "Total loss if hazard occurs without precaution, present value (guide section 4)"}
+    "p": {
+      "dist": "uniform",
+      "lo": 0.1,
+      "hi": 0.5,
+      "source": "Credibility of X at the decision point (guide section 6)"
+    },
+    "q1": {
+      "dist": "uniform",
+      "lo": 0.3,
+      "hi": 0.5,
+      "source": "P(hazard hits the site within horizon | X) (guide section 3)"
+    },
+    "q0": {
+      "dist": "loguniform",
+      "lo": 0.05,
+      "hi": 0.15,
+      "source": "P(hazard hits the site within horizon | not X) (guide section 3)"
+    },
+    "L": {
+      "dist": "uniform",
+      "lo": 80,
+      "hi": 120,
+      "source": "Total loss if hazard occurs without precaution, present value (guide section 4)"
+    }
   },
-  "investigation": {"enabled": true, "cost": 2.0,
-                    "source": "Cost of resolving X before deciding; set enabled=false if impossible (guide section 7)"},
+  "investigation": {
+    "enabled": true,
+    "cost": 2.0,
+    "source": "Cost of resolving X before deciding; set enabled=false if impossible (guide section 7)"
+  },
   "measures": {
     "hazard_specific": {
       "label": "Hazard-specific measure",
-      "B": {"dist": "uniform", "lo": 15, "hi": 25, "source": "Lifecycle cost (guide section 5)"},
-      "e": {"dist": "uniform", "lo": 0.6, "hi": 1.0, "source": "P(harm avoided | hazard) (guide section 5)"}
+      "B": {
+        "dist": "uniform",
+        "lo": 15,
+        "hi": 25,
+        "source": "Lifecycle cost (guide section 5)"
+      },
+      "e": {
+        "dist": "uniform",
+        "lo": 0.6,
+        "hi": 1.0,
+        "source": "P(harm avoided | hazard) (guide section 5)"
+      }
     },
     "hazard_agnostic": {
       "label": "Hazard-agnostic measure",
-      "B": {"dist": "uniform", "lo": 3, "hi": 8, "source": "Lifecycle cost (guide section 5)"},
-      "e": {"dist": "uniform", "lo": 0.4, "hi": 0.8, "source": "P(harm avoided | hazard) (guide section 5)"}
+      "B": {
+        "dist": "uniform",
+        "lo": 3,
+        "hi": 8,
+        "source": "Lifecycle cost (guide section 5)"
+      },
+      "e": {
+        "dist": "uniform",
+        "lo": 0.4,
+        "hi": 0.8,
+        "source": "P(harm avoided | hazard) (guide section 5)"
+      }
     }
   },
   "central": {
-    "q1": 0.4, "q0": 0.1, "L": 100,
+    "q1": 0.4,
+    "q0": 0.1,
+    "L": 100,
     "measures": {
-      "hazard_specific": {"B": 20, "e": 0.8},
-      "hazard_agnostic": {"B": 5.5, "e": 0.6}
+      "hazard_specific": {
+        "B": 20,
+        "e": 0.8
+      },
+      "hazard_agnostic": {
+        "B": 5.5,
+        "e": 0.6
+      }
+    }
+  },
+  "dynamic": {
+    "r": 0.02,
+    "mu": [
+      0,
+      0.1,
+      0.33,
+      1.0
+    ],
+    "measures": [
+      "hazard_specific",
+      "hazard_agnostic"
+    ],
+    "p_eval": [
+      0.1,
+      0.3,
+      0.5
+    ],
+    "simulate": {
+      "p0": 0.3,
+      "x_true": true,
+      "by": 2,
+      "n": 20000
+    },
+    "hazard": {
+      "models": {
+        "poisson": {
+          "w0": 0.0
+        }
+      },
+      "renewal_example": {
+        "note": "To add quasi-periodic hazard models: rename this block to 'renewal', fill in the values, and add e.g. \"renewal\": {\"w0\": 1.0} and \"mixture\": {\"w0\": 0.5} to 'models'. See docs/parameter-guide.md sections 3 and 11.",
+        "mean_recurrence": 500,
+        "aperiodicity": 0.24,
+        "elapsed_at_t0": 400,
+        "site_fraction": 1.0
+      }
     }
   }
 }

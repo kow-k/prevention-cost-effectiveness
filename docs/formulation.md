@@ -1,6 +1,6 @@
 # 数理的定式化
 
-このドキュメントは、`src/prevention_ce/` と `scripts/run_case.py` が行っている計算をすべて数式で記述する。各式には対応するコードを付記する。命題 2 の閉じた式がコードの計算と一致することは `tests/test_model.py::test_closed_form_matches_evaluate` で検証している。
+このドキュメントは、**静的モデル**（`src/prevention_ce/model.py`、`sampling.py`、`scripts/run_case.py`）が行っている計算をすべて数式で記述する。動的モデル（`dynamic.py`、`run_dynamic.py`）の定式化は [dynamic.md](dynamic.md) の §1〜3 にある。各式には対応するコードを付記する。命題 2 の閉じた式がコードの計算と一致することは `tests/test_model.py::test_closed_form_matches_evaluate` で検証している。
 
 記法：$`x^+ := \max(x, 0)`$、$`\mathbf{1}[\cdot]`$ は指示関数。
 
