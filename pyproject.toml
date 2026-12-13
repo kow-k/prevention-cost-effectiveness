@@ -1,7 +1,7 @@
 [project]
-name = "prevention-ce"
+name = "curse-of-omission"
 version = "0.1.0"
-description = "Cost-effectiveness of prevention under uncertainty: the omission-regret model"
+description = "The curse of omission: the expected cost of not considering uncertain factors, and when to act on them"
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = ["numpy>=1.22"]

@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from prevention_ce import evaluate, robust_omega, sample, bounds  # noqa: E402
+from curse_of_omission import evaluate, robust_omega, sample, bounds  # noqa: E402
 
 TOL = 1e-9  # treat |x| < TOL as zero (floating-point noise)
 

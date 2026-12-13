@@ -32,7 +32,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from prevention_ce.dynamic import DynamicProblem, Measure, Renewal  # noqa: E402
+from curse_of_omission.dynamic import DynamicProblem, Measure, Renewal  # noqa: E402
 
 RENEWAL_KEYS = ("mean_recurrence", "aperiodicity", "elapsed_at_t0", "site_fraction")
 

@@ -1,10 +1,16 @@
-# prevention-cost-effectiveness
+# curse-of-omission
 
-**Cost-effectiveness of prevention under uncertainty: quantifying the expected loss of *not considering* an uncertain factor, and the optimal timing of precautions.**
+**The curse of omission: quantifying the expected cost of *not considering* an uncertain factor, and the optimal timing of acting on it — whether to avert a loss or to seize a gain.**
 
-科学的に不確実な要因を「確証がない」として無視することは、その発生確率をゼロと置く判断に等しい。このリポジトリは、その判断の期待損失（**Ω：省略による後悔**）を計算する静的モデルと、「今やるか、情報を待つか」を毎期選べる場合の最適な予防のタイミングを求める動的モデル（最適停止）を提供し、福島第一原発（2008年時点の判断）に適用する。
+科学的に不確実な要因を「確証がない」として無視することは、その発生確率をゼロと置く判断に等しい。このリポジトリは、その判断の期待損失（**Ω：省略による後悔**）を計算する静的モデルと、「今やるか、情報を待つか」を毎期選べる場合の最適な行動のタイミングを求める動的モデル（最適停止）を提供する。損失を防ぐ投資（予防）にも、利得を取りにいく投資（機会）にも同じ数式で使え、福島第一原発の津波対策（2008年時点の判断）と日亜化学の青色 LED 開発（1989年時点の判断）に適用している。
 
-> Treating an uncertain factor as non-existent is itself a decision — the most optimistic one. This repository implements (1) a static decision-theoretic model (generalised Hand rule + value of information) that measures the expected regret of that omission, and (2) a dynamic optimal-stopping model with Bayesian learning that finds when to take each precaution, under memoryless (Poisson), quasi-periodic (BPT renewal) or uncertain hazard models. Both are applied to Fukushima Daiichi (decision point 2008).
+> Treating an uncertain factor as non-existent is itself a decision — the most optimistic one. This repository implements (1) a static decision-theoretic model (generalised Hand rule + value of information) that measures the expected regret of that omission, and (2) a dynamic optimal-stopping model with Bayesian learning that finds when to take each precaution, under memoryless (Poisson), quasi-periodic (BPT renewal) or uncertain hazard models. The same mathematics covers averting losses and seizing gains; the models are applied to tsunami protection at Fukushima Daiichi (decision point 2008) and to Nichia's blue-LED programme (decision point 1989).
+
+## 名前について
+
+「次元の呪い」や「勝者の呪い」と同じく、ここでの「呪い」は、個々人の注意だけでは避けにくい構造的な落とし穴を指す。不確実な要因を考慮しないことの損失は、事後には「想定外」として処理されやすく、同じ誤りが繰り返される。心理学でいう不作為バイアス（行為による害より不作為による害を軽く評価する傾向）とも重なる。このリポジトリは、その損失を数値にして見えるようにし、考慮しないことの側に説明責任を負わせるための道具を提供する。
+
+> As with the curse of dimensionality or the winner's curse, the "curse" here is a structural pitfall that individual vigilance alone rarely avoids: losses from not considering an uncertain factor are filed afterwards as "unforeseeable", so the same error recurs. It also echoes omission bias in psychology. This repository makes those losses visible as numbers and puts the burden of justification on not considering.
 
 ## ドキュメント
 
@@ -15,22 +21,24 @@
 | [docs/dynamic.md](docs/dynamic.md) | 動的モデル：ベルマン方程式、ハザードモデル（ポアソン型・更新過程型・混合）、福島ケースの結果 |
 | [docs/parameter-guide.md](docs/parameter-guide.md) | 新しい事例のパラメータの決め方：手順、目安、損益分岐点、動的モデルの設定、落とし穴 |
 | [docs/fukushima-case.md](docs/fukushima-case.md) | 福島第一原発ケース：事実、パラメータ、静的・動的モデルの結果、解釈、出典 |
+| [docs/nichia-case.md](docs/nichia-case.md) | 日亜化学の青色 LED ケース（1989年）：損失の回避ではなく利得の獲得として読み替えた「鏡像」の適用例 |
 
 初めて読む場合は model.md → fukushima-case.md → dynamic.md の順を勧める。数式で検証したい場合は formulation.md と dynamic.md の §1〜3、新しい事例に使う場合は parameter-guide.md。
 
 ## ファイル構成
 
 ```
-prevention-cost-effectiveness/
+curse-of-omission/
 ├── README.md
 ├── LICENSE                     MIT
-├── docs/                       上の表の5文書
-├── src/prevention_ce/
+├── docs/                       上の表の6文書
+├── src/curse_of_omission/
 │   ├── model.py                静的モデル：Ω、無作為の後悔、閉じた式による分解、頑健版、責任度、シャープレイ値
 │   ├── dynamic.py              動的モデル：最適停止（動的計画法、ベイズ更新、段階的導入、BPT 更新過程）
 │   └── sampling.py             設定ファイルの分布指定（一様・対数一様・積）
 ├── cases/
 │   ├── fukushima_2008.json     福島ケースの設定（静的モデルの範囲、中央値、動的モデルの設定）
+│   ├── nichia_1989.json        日亜化学の青色 LED ケースの設定
 │   └── template.json           新しいケース用の雛形
 ├── scripts/
 │   ├── run_case.py             静的モデル：モンテカルロ → 表・CSV・図
@@ -39,6 +47,7 @@ prevention-cost-effectiveness/
 ├── tests/
 │   ├── test_model.py           静的モデル（閉じた式とコードの一致など）
 │   └── test_dynamic.py         動的モデル（静的極限との一致、オプション価値の非負性など）
+├── results/nichia_1989/        日亜ケースの結果（静的・動的）
 └── results/fukushima_2008/
     ├── summary.md, summary.csv, robust_p_sweep.*, omega_hist.png      静的モデル
     ├── dynamic_summary.md, dynamic_policy.csv, dynamic_thresholds.*    動的モデル（ポアソン型）
@@ -116,6 +125,16 @@ pytest -q                                                                # テ�
   更新過程型の方がリスクは高いが、再来間隔のばらつきが大きい（α = 0.5）と逆転する。ポアソン型だけで評価すると、この事例では何もしないことの後悔を約3割過小評価する。
 
 詳細は [docs/fukushima-case.md](docs/fukushima-case.md) と [docs/dynamic.md](docs/dynamic.md)。
+
+## 鏡像の適用例：日亜化学の青色 LED（1989年）
+
+モデルは「損失を防ぐ投資」だけでなく、「利得を取りにいく投資」にもそのまま使える（L を逃す利得、e を利得を取れる確率と読み替える）。窒化ガリウムがほぼ見放されていた1989年の日亜化学の判断を評価すると：
+
+- 主流の見方（GaN は見込みがない）に従うと、投資は決してされない。考慮すれば8〜9割の試行で「投資すべき」に逆転する
+- 損益分岐点は p* ≈ 0.07〜0.10。10人に1人の専門家しか可能性を認めなくても、賭けは合理的だった
+- 動的モデルで「待つ」が合理的になるのは情報が外から無償で届く場合だけ。実際には知識は自らの研究で得られ、競争もあったので、即時の投資が最適
+
+詳細は [docs/nichia-case.md](docs/nichia-case.md)。
 
 **注意**：対策の費用・効果、敷地に届く割合などは作者の仮定であり、結果は仮定の範囲に依存する。本分析は法的責任の判断を目的としない。
 

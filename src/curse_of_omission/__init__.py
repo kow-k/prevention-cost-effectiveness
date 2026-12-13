@@ -1,4 +1,5 @@
-"""Cost-effectiveness of prevention under uncertainty: the omission-regret model."""
+"""curse_of_omission: the expected cost of not considering uncertain factors (omission regret),
+and the optimal timing of acting on them."""
 from .model import (evaluate, decompose, robust_omega, liability_per_event, private_incentive,
                     responsibility_degree, omission_responsibility, shapley)
 from .sampling import sample, bounds

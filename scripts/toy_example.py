@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from prevention_ce import (evaluate, robust_omega, liability_per_event,  # noqa: E402
+from curse_of_omission import (evaluate, robust_omega, liability_per_event,  # noqa: E402
                            omission_responsibility)
 
 L, B, e, q0, q1, p, c = 100, 20, 1.0, 0.1, 0.4, 0.3, 2

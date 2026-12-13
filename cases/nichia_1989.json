@@ -1,0 +1,103 @@
+{
+  "name": "Nichia blue LED (GaN), decision point 1989",
+  "units": "100 million JPY (oku-en)",
+  "horizon_years": 20,
+  "notes": "Upside mirror of the prevention model: the 'loss' L is the gain forgone if the opportunity materialises and Nichia has not invested; e = P(Nichia captures the gain | opportunity, invested). All ranges are explicit assumptions; see docs/nichia-case.md.",
+  "uncertain_factor": "X = GaN is a viable route to a high-brightness blue LED (as of 1989; most researchers favoured ZnSe)",
+  "params": {
+    "p": {
+      "dist": "uniform",
+      "lo": 0.05,
+      "hi": 0.4,
+      "source": "GaN largely abandoned by the community, but Akasaki-Amano reported p-type GaN and a GaN pn-junction LED in 1989"
+    },
+    "q1": {
+      "dist": "uniform",
+      "lo": 0.6,
+      "hi": 0.95,
+      "source": "P(high-brightness blue LED commercialised within 20 years | GaN viable); assumption"
+    },
+    "q0": {
+      "dist": "loguniform",
+      "lo": 0.001,
+      "hi": 0.02,
+      "source": "If GaN is not viable, a GaN programme cannot capture the market; residual probability; assumption"
+    },
+    "L": {
+      "dist": "uniform",
+      "lo": 600,
+      "hi": 2000,
+      "source": "Tokyo District Court (2004): Nichia's monopoly profit from patent 404 = 1,208.6 oku-en (undiscounted, to patent expiry); lower bound reflects Nichia's view that this was overstated"
+    }
+  },
+  "investigation": {
+    "enabled": false,
+    "cost": 0.0,
+    "source": "GaN viability could not be settled by a quick study; the research programme itself is the way to learn"
+  },
+  "measures": {
+    "small_exploratory": {
+      "label": "Small exploratory GaN work",
+      "B": {
+        "dist": "uniform",
+        "lo": 2,
+        "hi": 6,
+        "source": "One researcher, study abroad, basic equipment; assumption"
+      },
+      "e": {
+        "dist": "uniform",
+        "lo": 0.02,
+        "hi": 0.1,
+        "source": "Small chance of capturing the market from an exploratory effort; assumption"
+      }
+    },
+    "full_programme": {
+      "label": "Full GaN programme",
+      "B": {
+        "dist": "uniform",
+        "lo": 15,
+        "hi": 60,
+        "source": "About 5 oku-en/yr (3% of sales) for 4-5 years plus scale-up; assumption based on the 1989 budget"
+      },
+      "e": {
+        "dist": "uniform",
+        "lo": 0.2,
+        "hi": 0.6,
+        "source": "Competition from Akasaki-Amano/Toyoda Gosei (JST contract from 1987) and Cree; assumption"
+      }
+    }
+  },
+  "central": {
+    "q1": 0.8,
+    "q0": 0.005,
+    "L": 1200,
+    "measures": {
+      "full_programme": {
+        "B": 30,
+        "e": 0.4
+      }
+    }
+  },
+  "dynamic": {
+    "r": 0.05,
+    "mu": [
+      0,
+      0.2,
+      0.5
+    ],
+    "measures": [
+      "full_programme"
+    ],
+    "p_eval": [
+      0.05,
+      0.15,
+      0.3
+    ],
+    "simulate": {
+      "p0": 0.15,
+      "x_true": true,
+      "by": 2,
+      "n": 20000
+    }
+  }
+}

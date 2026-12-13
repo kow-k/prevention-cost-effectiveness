@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from prevention_ce import (evaluate, decompose, robust_omega, omission_responsibility,  # noqa: E402
+from curse_of_omission import (evaluate, decompose, robust_omega, omission_responsibility,  # noqa: E402
                            shapley, sample, bounds)
 
 TOY = dict(B=20, e=1.0, L=100, q1=0.4, q0=0.1, c=2)

@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from prevention_ce.dynamic import DynamicProblem, Measure, annual_rate  # noqa: E402
+from curse_of_omission.dynamic import DynamicProblem, Measure, annual_rate  # noqa: E402
 
 FUKU = dict(L=40, q1=0.075, q0=0.003, T=30)
 MEAS = [Measure("seawall", 0.15, 0.35), Measure("power", 0.05, 0.70)]
@@ -74,7 +74,7 @@ def test_cheap_hazard_agnostic_measure_installed_immediately():
 
 
 # ----------------------------------------------------------------- hazard models
-from prevention_ce.dynamic import Renewal, bpt_cdf  # noqa: E402
+from curse_of_omission.dynamic import Renewal, bpt_cdf  # noqa: E402
 
 REN = Renewal(mean_recurrence=800, aperiodicity=0.24, elapsed_at_t0=1139, site_fraction=0.5)
 SMALL = dict(n_grid=401, n_wgrid=21)

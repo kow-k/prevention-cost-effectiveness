@@ -2,7 +2,7 @@
 
 静的モデル（[formulation.md](formulation.md)）は「判断時点 $`t_0`$ で一度だけ決める」問題だった。現実には、毎期「今やるか、情報を待つか」を選べる。このドキュメントは、その選択を**最適停止問題**（正確には、複数の対策を段階的に導入できる多重停止問題）として定式化する。
 
-実装：`src/prevention_ce/dynamic.py`
+実装：`src/curse_of_omission/dynamic.py`
 実行：`python scripts/run_dynamic.py cases/fukushima_2008.json [--model poisson|renewal|mixture|all]`
 テスト：`tests/test_dynamic.py`
 
